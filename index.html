@@ -158,8 +158,23 @@ body.paused #pausedTag{display:block}
 .slot{width:52px;height:52px;border-radius:10px;border:2px dashed rgba(255,255,255,.2);display:grid;place-items:center;font-family:var(--fd);font-weight:800;font-size:18px;color:var(--mut);background:rgba(0,0,0,.35)}
 .slot.full{border-style:solid;border-color:var(--green);color:#04140d;background:linear-gradient(135deg,#6ff0bd,#1fbf82);box-shadow:0 0 24px rgba(46,229,157,.5)}
 .slot.just{animation:slotIn .9s cubic-bezier(.2,1.4,.4,1) both}
+/* HQ map: symmetric layout (fix «поле кривое»): cards pinned to 4 corners, safe + fragment tiles centred */
+.map{width:1180px;max-width:100%;height:100%;margin:0 auto;justify-self:center}
+.map svg.links{z-index:0}
+.map .node{transform:none;width:280px;height:122px;z-index:2;display:flex;flex-direction:column;justify-content:center}
+.map .node:hover{transform:translateY(-3px)}
+.map .node.n1{left:30px;top:26px}
+.map .node.n2{left:auto;right:30px;top:26px}
+.map .node.n3{left:30px;top:auto;bottom:26px}
+.map .node.n4{left:auto;right:30px;top:auto;bottom:26px}
+.map .node .ttl{font-size:24px}
+.map .node .st{font-size:12px}
+.map .safe{left:50%;top:50%;margin-top:-31px;transform:translate(-50%,-50%);z-index:2}
+.map .node.a,.map .safe.a{animation-name:hqFade}
+@keyframes hqFade{from{opacity:0}to{opacity:1}}
+
 @keyframes slotIn{0%{transform:scale(2.4) rotate(-20deg);opacity:0}100%{transform:none;opacity:1}}
-#fragFly{position:fixed;z-index:52;left:50%;top:46%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
+#fragFly{position:absolute;inset:0;z-index:56;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;background:rgba(5,7,13,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:opacity .45s}
 #fragFly .card{width:150px;height:190px;margin:0 auto;border-radius:14px;background:linear-gradient(135deg,#6ff0bd,#1fbf82);color:#04140d;display:grid;place-items:center;font-family:var(--fd);font-weight:900;font-size:64px;box-shadow:0 0 80px rgba(46,229,157,.8);animation:cardIn 1.2s cubic-bezier(.2,1.3,.4,1) both}
 #fragFly .txt{margin-top:18px;font-family:var(--fd);font-weight:900;font-size:40px;letter-spacing:.08em;text-shadow:0 0 30px rgba(46,229,157,.8);animation:rise .6s .3s both}
 @keyframes cardIn{0%{transform:translateY(-300px) rotateY(180deg) scale(.4);opacity:0}60%{transform:rotateY(0) scale(1.1);opacity:1}100%{transform:none}}
@@ -244,7 +259,8 @@ body.paused #pausedTag{display:block}
 .clues{display:grid;gap:10px;align-content:start}
 .clue{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(14,17,25,.8);transition:all .4s}
 .clue .n{font-family:var(--fm);font-size:11px;letter-spacing:.2em;color:var(--mut);writing-mode:vertical-rl;transform:rotate(180deg)}
-.clue .t{font-size:16.64px;line-height:1.35}
+.clue .t{font-size:23px;line-height:1.3}
+.clue{min-height:84px}
 .clue .p{font-family:var(--fd);font-weight:800;font-size:20px;color:var(--amber)}
 .clue.locked .t{filter:blur(7px);opacity:.35;user-select:none}
 .clue.locked{border-style:dashed}
@@ -265,6 +281,7 @@ body.paused #pausedTag{display:block}
 .abtn:disabled{opacity:.35}
 .suspects{display:grid;grid-template-rows:auto 1fr auto;gap:10px;min-height:0}
 .suspects .hdr{display:flex;justify-content:space-between;align-items:center}
+.suspects .pick-lbl{font-family:var(--fm);font-size:13px;letter-spacing:.3em;color:var(--mut);text-align:center;margin-bottom:-4px}
 .agrid{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:10px;min-height:0}
 .ag{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px;border-radius:14px;border:1px solid var(--line);background:rgba(14,17,25,.85);transition:transform .15s,border-color .2s;overflow:hidden}
 .ag:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.35)}
@@ -292,6 +309,13 @@ body.paused #pausedTag{display:block}
 .bcard .twist{margin-top:4px;padding:12px 14px;border-radius:12px;background:rgba(255,181,71,.12);border:1px solid var(--amber);animation:rise .5s both}
 .bcard .twist small{display:block;font-family:var(--fm);font-size:11px;letter-spacing:.2em;color:var(--amber)}
 .bcard .twist b{font-family:var(--fd);font-size:20.48px}
+/* OP3 briefs screen: larger brief text, rows spread evenly to fill the card height */
+.briefs .bcard dl{font-size:22px;line-height:1.35;column-gap:20px;align-content:space-evenly;padding:6px 0}
+.briefs .bcard dt{font-size:14px;min-width:118px;white-space:nowrap;padding-top:6px}
+.briefs .bcard dd{margin:0}
+.briefs .bcard .ban{font-size:21px;padding:10px 16px;white-space:nowrap}
+.briefs .bcard{padding:16px 22px;gap:8px;min-height:0}
+.briefs{min-height:0}
 .slot-wrap{display:grid;display:grid;grid-template-rows:auto 1fr auto;gap:16px;height:100%;text-align:center}
 .slot-wrap h2{font-size:38.4px}
 .slots2{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
@@ -448,7 +472,7 @@ body.paused #pausedTag{display:block}
 .node{width:220px}
 .sus .meta{font-size:12px;white-space:normal}
 .op2{grid-template-columns:320px 1fr 400px}
-.suspects{grid-template-rows:auto 1fr auto}
+.suspects{grid-template-rows:auto auto 1fr}
 .agrid{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);gap:8px}
 .ag{padding:6px 4px}
 .ag img{width:min(100%,118px)}
@@ -1073,14 +1097,13 @@ function rHq(st) {
   const nx = S.done.findIndex(d => !d); // -1 => safe
   const allDone = nx === -1;
   st.hqLabel = allDone ? 'К СЕЙФУ 2027' : 'К ОПЕРАЦИИ 0' + (nx + 1);
-  const pos = [[22, 22], [78, 22], [22, 80], [78, 80]];
   const nodes = OPS.map((o, i) => {
     const done = S.done[i], next = i === nx;
     const cls = done ? 'done' : next ? 'next' : 'locked';
     const status = done ? '✓ ВЫПОЛНЕНО · ФРАГМЕНТ ' + o.frag : next ? '▶ СЛЕДУЮЩАЯ ЦЕЛЬ' : '◌ ОЖИДАЕТ';
-    return '<button class="node ' + cls + ' a" style="--i:' + (i + 1) + ';left:' + pos[i][0] + '%;top:' + pos[i][1] + '%" data-op="' + o.id + '"><div class="num">ОПЕРАЦИЯ 0' + o.id + '</div><div class="ttl">' + o.name + '</div><div class="st">' + status + '</div></button>';
+    return '<button class="node n' + (i + 1) + ' ' + cls + ' a" style="--i:' + (i + 1) + '" data-op="' + o.id + '"><div class="num">ОПЕРАЦИЯ 0' + o.id + '</div><div class="ttl">' + o.name + '</div><div class="st">' + status + '</div></button>';
   }).join('');
-  const lines = pos.map((p, i) => '<line x1="50%" y1="50%" x2="' + p[0] + '%" y2="' + p[1] + '%" class="' + (S.done[i] ? 'done' : '') + '"/>').join('');
+  const lines = OPS.map((o, i) => '<line data-l="' + i + '" class="' + (S.done[i] ? 'done' : '') + '"/>').join('');
   const slots = OPS.map((o, i) => '<div class="slot ' + (S.done[i] ? 'full' : '') + (st.frag === i + 1 ? ' just' : '') + '">' + o.frag + '</div>').join('');
   const root = mount('<div class="hq"><div class="hq-head a"><h2>Штаб миссии</h2></div>' +
     '<div class="map"><svg class="links">' + lines + '</svg>' + nodes +
@@ -1089,7 +1112,23 @@ function rHq(st) {
   $$('.node', root).forEach(b => b.addEventListener('click', () => { SFX.play('ping'); S.hist.push(S.cur); go(STEPS.findIndex(s => s.k === 'brief' && s.op === +b.dataset.op)); }));
   $('#safeNode', root).addEventListener('click', () => { if (!allDone) { SFX.play('buzzer'); return; } S.hist.push(S.cur); go(STEPS.findIndex(s => s.k === 'final')); });
   SFX.play('ping');
+  layoutHqLines(root);
   if (st.frag && !st.animShown) { st.animShown = true; fragmentAnim(OPS[st.frag - 1].frag); }
+}
+// HQ map: SVG lines run from the real centre of each operation card to the real centre of the safe door
+function layoutHqLines(root) {
+  const map = $('.map', root); if (!map) return;
+  const svg = $('svg.links', map), door = $('.safe .door', map); if (!svg || !door) return;
+  const W = map.offsetWidth, H = map.offsetHeight;
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('preserveAspectRatio', 'none');
+  const cx = door.offsetLeft + door.offsetWidth / 2, cy = door.offsetTop + door.offsetHeight / 2; // .safe is the offset parent, centred in .map
+  const sr = $('.safe', map);
+  const ox = sr.offsetLeft - sr.offsetWidth / 2, oy = sr.offsetTop - sr.offsetHeight / 2;
+  $$('.node', map).forEach((n, i) => {
+    const ln = $('line[data-l="' + i + '"]', svg); if (!ln) return;
+    ln.setAttribute('x1', (ox + cx).toFixed(1)); ln.setAttribute('y1', (oy + cy).toFixed(1));
+    ln.setAttribute('x2', (n.offsetLeft + n.offsetWidth / 2).toFixed(1)); ln.setAttribute('y2', (n.offsetTop + n.offsetHeight / 2).toFixed(1));
+  });
 }
 
 function fragmentAnim(f) {
@@ -1119,8 +1158,23 @@ function hideMedia() { const mp = $('#mediaPlayer'); if (window.BGM) BGM.mediaOf
 function showMedia(q) {
   const mp = $('#mediaPlayer'); const box = $('#mpMedia');
   mp.classList.toggle('img', q.media.type === 'image');
-  box.innerHTML = q.media.type === 'image' ? '<img src="' + q.media.src + '" alt="">' : '<video src="' + q.media.src + '" autoplay playsinline preload="auto"></video><div class="mp-spin" aria-hidden="true"></div>';
-  if (window.MediaPreload) MediaPreload.pauseFor(q.media.src);
+  const src = q.media.src;
+  const resolvedSrc = (window.MEDIA_BLOB_CACHE && MEDIA_BLOB_CACHE.get(src)) || src;
+  box.innerHTML = q.media.type === 'image' ? '<img src="' + resolvedSrc + '" alt="">' : '<video autoplay playsinline preload="auto"></video><div class="mp-spin" aria-hidden="true"></div>';
+  if (q.media.type !== 'image') {
+    const nv = $('video', box); nv.preload = 'auto';
+    const pending = resolvedSrc === src && window.MEDIA_BLOB_PROMISES && MEDIA_BLOB_PROMISES.get(src);
+    if (pending) {
+      nv.removeAttribute('src'); // no network request from <video>; spinner stays until the blob is ready
+      // revealed before the blob finished: wait for the in-RAM blob (no 2nd competing download); fall back to src only if it fails
+      pending.then(bu => {
+        if (!nv.isConnected) return;
+        nv.src = bu || src; nv.load();
+        if (!(S.paused || window.__HOST_OPEN)) nv.play().catch(() => { nv.muted = true; nv.play().catch(() => {}); });
+      });
+    } else { nv.src = resolvedSrc; nv.load(); }
+  }
+  if (window.MediaPreload) MediaPreload.pauseFor(src);
   $('#mpAns').textContent = q.open ? q.answer : q.options[q.correct];
   $('#mpExp').textContent = shortExpl(q.explain);
   mp.classList.add('show');
@@ -1225,7 +1279,7 @@ function rDos(st) {
   const root = mount('<div class="op2">' +
     '<div class="portrait a" id="portrait">' + (st.revealed ? '<img src="' + IMG[a.key] + '" alt="">' : DOS_PH) + '<div class="scan"></div><div class="beam"></div><div class="tag">ДОСЬЕ ' + (st.i + 1) + ' / ' + D.agents.length + ' · ' + (st.revealed ? a.id : 'ЗАСЕКРЕЧЕНО') + '</div><div class="stamp">РАССЕКРЕЧЕНО</div></div>' +
     '<div class="dos-mid"><div class="clues">' + clues + '</div><div id="dosReveal"></div></div>' +
-    '<div class="suspects a" style="--i:2"><div class="hdr"><div class="points-now" id="ptsNow">' + ring(30, '', true) + '<div><div class="big" id="ptsVal">+3</div></div></div></div><div class="agrid">' + grid + '</div></div>' +
+    '<div class="suspects a" style="--i:2"><div class="hdr"><div class="points-now" id="ptsNow">' + ring(30, '', true) + '<div><div class="big" id="ptsVal">+3</div></div></div></div><div class="pick-lbl">ВЫБОР</div><div class="agrid">' + grid + '</div></div>' +
     '</div>');
   $$('.ag', root).forEach(b => b.addEventListener('click', () => clickAgent(st, +b.dataset.g, b)));
   if (st.revealed) { paintDosReveal(st); }
@@ -1476,6 +1530,29 @@ $('#snd').addEventListener('click', () => { SFX.init(); SFX.toggle(); });
 $('#fs').addEventListener('click', toggleFs);
 $('#helpBtn').addEventListener('click', () => $('#help').classList.toggle('show'));
 $('#help').addEventListener('click', () => $('#help').classList.remove('show'));
+/* Auto fullscreen on the very first user gesture (click / key). Browsers require a gesture for requestFullscreen.
+   Tried only once: if the host later leaves fullscreen with Esc, it is not forced again (F or Пульт → «Во весь экран» bring it back). */
+(() => {
+  let autoFsAttempted = false;
+  function autoFs(e) {
+    if (autoFsAttempted) return;
+    if (e.type === 'keydown' && (e.key === 'Escape' || e.key === 'Esc')) return;
+    autoFsAttempted = true;
+    document.removeEventListener('pointerdown', autoFs, true);
+    document.removeEventListener('keydown', autoFs, true);
+    try {
+      if (document.fullscreenElement || document.webkitFullscreenElement) return;
+      const el = document.documentElement;
+      const req = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (!req) return;
+      const pr = req.call(el);
+      if (pr && pr.catch) pr.catch(() => {});
+    } catch (err) {}
+  }
+  document.addEventListener('pointerdown', autoFs, true);
+  document.addEventListener('keydown', autoFs, true);
+  window.__AUTO_FS = { attempted: () => autoFsAttempted };
+})();
 function toggleFs() { if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); else document.exitFullscreen && document.exitFullscreen(); }
 $$('.hud-score').forEach(b => b.addEventListener('click', () => { const st = STEPS[S.cur]; const op = st ? (st.op || (st.k === 'q' ? 1 : st.k === 'dos' ? 2 : ['briefs','slot','prep','rec','jury'].includes(st.k) ? 3 : ['sus','term','chal'].includes(st.k) ? 4 : 0)) : 0; addScore(b.dataset.team, +b.dataset.p, op || undefined); SFX.play('ok'); }));
 $$('.pw button').forEach(b => b.addEventListener('click', () => togglePower(b.dataset.team, b.dataset.p)));
@@ -1935,72 +2012,92 @@ window.__GAME = { S, STEPS, get T() { return T; }, next, go };
   if (STEPS[S.cur]) updateParty(STEPS[S.cur]);
 })();
 
-/* Smart background preload of meme media: current + next 2 questions of Operation 01 */
+/* Meme media in-memory Blob cache: every meme MP4/JPG is fetched into RAM as a blob: URL
+   while the question timer runs, so the answer reveal plays in ~0 ms with zero network requests. */
 (() => {
   'use strict';
-  const fetched = new Set();
-  const warm = new Map(); // url -> hidden element
-  let queue = [];
-  let paused = false;
-  let running = 0;
-  const MAX = 2;
-  const holder = document.createElement('div');
-  holder.id = 'mediaWarm'; holder.setAttribute('aria-hidden', 'true');
-  holder.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;left:-10px;top:-10px';
-  document.body.appendChild(holder);
+  const MEDIA_BLOB_CACHE = new Map();     // 'media/...' -> 'blob:...'
+  const MEDIA_BLOB_PROMISES = new Map();  // 'media/...' -> Promise<string|null>
+  const IS_FILE = location.protocol === 'file:';
+  window.MEDIA_BLOB_CACHE = MEDIA_BLOB_CACHE;
+  window.MEDIA_BLOB_PROMISES = MEDIA_BLOB_PROMISES;
   const log = [];
+  const JOBS = new Map();   // url -> { url, high, ac, started }
+  let queue = [];           // pending urls, high priority first
+  let activeJob = null;
+  function startFetch(job) {
+    activeJob = job; job.started = true;
+    const ac = ('AbortController' in window) ? new AbortController() : null; job.ac = ac;
+    const opts = { priority: job.high ? 'high' : 'low' }; if (ac) opts.signal = ac.signal;
+    fetch(job.url, opts)
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })
+      .then(blob => { const bu = URL.createObjectURL(blob); MEDIA_BLOB_CACHE.set(job.url, bu); job.resolve(bu); })
+      .catch(e => {
+        if (e && e.name === 'AbortError') { job.started = false; job.ac = null; queue.push(job.url); return; } // re-queue, keep promise pending
+        MEDIA_BLOB_PROMISES.delete(job.url); JOBS.delete(job.url); job.resolve(null);
+      })
+      .finally(() => { if (activeJob === job) activeJob = null; setTimeout(pump, 30); });
+  }
   function pump() {
-    if (paused) return;
-    while (running < MAX && queue.length) {
-      const item = queue.shift();
-      running++;
-      log.push(item.src);
-      let done = false;
-      const finish = () => { if (done) return; done = true; running--; setTimeout(pump, 50); };
-      if (item.type === 'image') {
-        const im = new Image(); warm.set(item.src, im);
-        im.onload = finish; im.onerror = () => { fetched.delete(item.src); finish(); };
-        im.src = item.src;
-      } else if (window.fetch) {
-        const ac = ('AbortController' in window) ? new AbortController() : null;
-        item.ac = ac;
-        fetch(item.src, ac ? { priority: 'low', signal: ac.signal } : { priority: 'low' })
-          .then(r => r.ok ? r.blob() : Promise.reject(r.status))
-          .then(() => finish())
-          .catch((e) => { if (e && e.name === 'AbortError') { /* re-queue */ fetched.delete(item.src); } else fetched.delete(item.src); finish(); });
-      } else {
-        const v = document.createElement('video'); v.muted = true; v.preload = 'auto'; v.src = item.src;
-        warm.set(item.src, v); holder.appendChild(v);
-        v.addEventListener('canplaythrough', finish, { once: true }); v.addEventListener('error', finish, { once: true });
+    if (activeJob || !queue.length) return;
+    // high priority first
+    let idx = queue.findIndex(u => JOBS.get(u) && JOBS.get(u).high);
+    if (idx < 0) idx = 0;
+    const job = JOBS.get(queue.splice(idx, 1)[0]);
+    if (!job) return pump();
+    startFetch(job);
+  }
+  function demoteOthers(url) {
+    // only the current question's meme stays high priority; older "current" ones drop to low
+    JOBS.forEach(j => { if (j.url !== url) j.high = false; });
+  }
+  function preloadMediaToBlob(url, highPriority = false) {
+    if (!url) return Promise.resolve(null);
+    if (IS_FILE || !window.fetch || !window.URL || !URL.createObjectURL) return Promise.resolve(url);
+    if (MEDIA_BLOB_CACHE.has(url)) { if (highPriority) demoteOthers(url); return Promise.resolve(MEDIA_BLOB_CACHE.get(url)); }
+    if (MEDIA_BLOB_PROMISES.has(url)) {
+      const job = JOBS.get(url);
+      if (highPriority && job) {
+        demoteOthers(url);
+        job.high = true;
+        // current question's meme goes first: pause a different low-priority download and re-queue it
+        if (activeJob && activeJob !== job && !activeJob.high && activeJob.ac) { try { activeJob.ac.abort(); } catch (e) {} }
       }
+      return MEDIA_BLOB_PROMISES.get(url);
     }
+    if (highPriority) demoteOthers(url);
+    log.push(url);
+    let resolve;
+    const p = new Promise(res => { resolve = res; });
+    MEDIA_BLOB_PROMISES.set(url, p);
+    JOBS.set(url, { url, high: !!highPriority, ac: null, started: false, resolve });
+    queue.push(url);
+    if (highPriority && activeJob && !activeJob.high && activeJob.url !== url && activeJob.ac) { try { activeJob.ac.abort(); } catch (e) {} }
+    pump();
+    return p;
   }
-  function enqueue(m) {
-    if (!m || !m.src || fetched.has(m.src)) return;
-    fetched.add(m.src);
-    queue.push({ src: m.src, type: m.type });
-  }
+  // current question's meme (high priority) + memes of the next 2 questions (low priority)
   function around(i) {
     const sig = (window.GAME_DATA && GAME_DATA.signals) || [];
-    for (let k = i; k <= i + 2 && k < sig.length; k++) enqueue(sig[k] && sig[k].media);
-    paused = false;
-    pump();
+    const cur = sig[i] && sig[i].media;
+    if (cur && cur.src) preloadMediaToBlob(cur.src, true);
+    for (let k = i + 1; k <= i + 2 && k < sig.length; k++) {
+      const m = sig[k] && sig[k].media;
+      if (m && m.src) preloadMediaToBlob(m.src, false);
+    }
   }
-  window.MediaPreload = {
-    around, log, fetched,
-    pauseFor(activeSrc) { paused = true; },
-    resume() { paused = false; pump(); }
-  };
-  // hook: whenever an Operation 01 question renders, warm current + next 2
+  window.preloadMediaToBlob = preloadMediaToBlob;
+  window.MediaPreload = { around, log, preloadMediaToBlob, pauseFor() {}, resume() {} };
+  // hook: whenever an Operation 01 question renders (timer starts), warm current + next 2
   const _rs = renderStep;
   renderStep = function (st, back) {
     const r = _rs(st, back);
-    try { if (st && st.k === 'q') setTimeout(() => around(st.i), 300); } catch (e) {}
+    try { if (st && st.k === 'q') around(st.i); } catch (e) {}
     return r;
   };
-  // also warm the first meme media once the mission starts (HQ / brief), idle
+  // startup warm-up (~3 s): first meme questions (Q7-Q8 block), so a jump straight to Block 2 is instant
   const start = () => { try { const sig = GAME_DATA.signals; const i = sig.findIndex(q => q.media); if (i >= 0) around(i); } catch (e) {} };
-  setTimeout(start, 4000);
+  setTimeout(start, 3000);
 })();
 })();
 
