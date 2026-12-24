@@ -235,7 +235,7 @@ body.paused #pausedTag{display:block}
 @keyframes beam{from{top:-3%}to{top:103%}}
 .portrait.open .beam{display:none}
 .portrait .tag{position:absolute;left:12px;top:12px;font-family:var(--fm);font-size:12px;letter-spacing:.2em;padding:4px 8px;background:rgba(0,0,0,.6);border-radius:6px;color:var(--amber)}
-.portrait .stamp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-12deg) scale(2);opacity:0;font-family:var(--fd);font-weight:900;font-size:30px;letter-spacing:.08em;color:var(--green);border:4px solid var(--green);padding:6px 14px;border-radius:8px;text-shadow:0 0 20px var(--green);white-space:nowrap}
+.portrait .stamp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-12deg) scale(2);opacity:0;font-family:var(--fd);font-weight:900;font-size:23px;letter-spacing:.02em;color:var(--green);border:4px solid var(--green);padding:6px 10px;border-radius:8px;text-shadow:0 0 20px var(--green);white-space:nowrap}
 .portrait.open .stamp{animation:stampIn .6s .5s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes stampIn{to{opacity:1;transform:translate(-50%,-50%) rotate(-12deg) scale(1)}}
 .portrait.glitch img{animation:gl .5s steps(2,end)}
@@ -452,7 +452,8 @@ body.paused #pausedTag{display:block}
 .agrid{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);gap:8px}
 .ag{padding:6px 4px}
 .ag img{width:min(100%,118px)}
-.ag b{font-size:13px}
+.ag b{font-size:10.5px;letter-spacing:-.01em}
+.ag{padding:6px 1px}
 .portrait{width:100%}
 .dos-mid{grid-template-rows:auto auto 1fr}
 .dos-reveal{align-self:start}
@@ -546,6 +547,32 @@ body.paused #pauseTools{display:flex}
 #mediaPlayer .mp-cap span#mpExp{font-size:15px;line-height:1.35;color:#c6cbda}
 #mediaPlayer .mp-replay{font-family:var(--fm);font-size:13px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff}
 #mediaPlayer.img .mp-replay{visibility:hidden}
+
+/* ======================= BGM: spy soundtrack controls ======================= */
+.bgm{display:flex;align-items:center;gap:6px;height:36px;padding:0 8px 0 0;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.bgm .iconbtn{border:0;background:transparent;width:34px;height:34px}
+.bgm.off .iconbtn{opacity:.55}
+#bgmVol{-webkit-appearance:none;appearance:none;width:64px;height:4px;border-radius:3px;background:linear-gradient(90deg,var(--amber) 0 var(--p,35%),rgba(255,255,255,.18) var(--p,35%) 100%);outline:none;cursor:pointer;margin:0}
+#bgmVol::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--amber);box-shadow:0 0 8px rgba(255,181,71,.6)}
+#bgmVol::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--amber)}
+.bgm.off #bgmVol{opacity:.35}
+#hpBgmVol{width:180px;accent-color:var(--amber)}
+/* OP2 classified placeholder (before reveal) */
+.portrait .ph{position:absolute;inset:0;display:grid;grid-template-rows:1fr auto;place-items:center;padding:46px 20px 22px;background:radial-gradient(circle at 50% 42%,rgba(46,229,157,.13),rgba(5,6,10,0) 62%),repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px),#070a10}
+.portrait .ph .radar{position:absolute;left:50%;top:43%;width:250px;height:250px;transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(46,229,157,.28);box-shadow:0 0 0 34px rgba(46,229,157,0),inset 0 0 0 34px rgba(0,0,0,0);background:repeating-radial-gradient(circle,transparent 0 40px,rgba(46,229,157,.13) 40px 41px),linear-gradient(rgba(46,229,157,.16),rgba(46,229,157,.16)) center/1px 100% no-repeat,linear-gradient(rgba(46,229,157,.16),rgba(46,229,157,.16)) center/100% 1px no-repeat}
+.portrait .ph .sweep{position:absolute;left:50%;top:43%;width:250px;height:250px;margin:-125px 0 0 -125px;border-radius:50%;background:conic-gradient(from 0deg,rgba(46,229,157,.38),rgba(46,229,157,0) 28%);animation:phSweep 3.2s linear infinite}
+@keyframes phSweep{to{transform:rotate(360deg)}}
+.portrait .ph svg{position:relative;width:190px;height:190px;margin-top:10px;filter:drop-shadow(0 0 18px rgba(46,229,157,.25))}
+.portrait .ph .ph-t{position:relative;text-align:center;font-family:var(--fm);line-height:1.5}
+.portrait .ph .ph-t b{display:block;font-family:var(--fd);font-size:17px;letter-spacing:.22em;color:var(--green);text-shadow:0 0 14px rgba(46,229,157,.5)}
+.portrait .ph .ph-t span{display:block;font-size:11px;letter-spacing:.3em;color:var(--mut)}
+.portrait .ph .ph-lock{position:absolute;right:12px;top:12px;font-size:16px;opacity:.8}
+.ag b{white-space:nowrap}
+
+/* HUD scoreboard: compact 2x2 score buttons so team pills stay inside the 64px header */
+.hud-c .pts{display:grid;grid-template-columns:repeat(2,auto);gap:3px}
+.hud-c .pts .mini{padding:1px 6px;font-size:10px;line-height:1.35}
+.hud-c .team{padding:4px 10px;max-height:54px;box-sizing:border-box}
 </style></head>
 <body>
 <div id="fit">
@@ -561,7 +588,7 @@ body.paused #pauseTools{display:flex}
       <span class="pts"><button class="mini hud-score" data-team="blue" data-p="1">+1</button><button class="mini hud-score" data-team="blue" data-p="2">+2</button><button class="mini hud-score" data-team="blue" data-p="3">+3</button><button class="mini minus hud-minus" data-team="blue" title="Снять 1 балл">−1</button></span>
       <span class="sc" id="sc-blue">0</span><span class="streak" id="streak-blue"></span><span class="nm">СИНИЕ</span></div>
   </div>
-  <div class="hud-r">    <button class="iconbtn" id="snd" title="Звук (M)">🔊</button><button class="iconbtn" id="fs" title="Полный экран (F)">⛶</button><button class="iconbtn" id="helpBtn" title="Управление (H)">?</button></div>
+  <div class="hud-r">    <div class="bgm" id="bgmBox"><button class="iconbtn" id="bgmBtn" title="Фоновая музыка: вкл/выкл">🎵</button><input type="range" id="bgmVol" min="0" max="100" step="1" value="35" title="Громкость фоновой музыки" aria-label="Громкость фоновой музыки"></div><button class="iconbtn" id="snd" title="Звук (M)">🔊</button><button class="iconbtn" id="fs" title="Полный экран (F)">⛶</button><button class="iconbtn" id="helpBtn" title="Управление (H)">?</button></div>
 </header>
 <div id="pausedTag">⏸ ПАУЗА · таймеры остановлены</div><div id="pauseTools"><button data-pt="plus">+15с</button><button data-pt="reset">↻ Сброс таймера</button><button data-pt="undo">↺ Откат</button><button data-pt="resume">▶ Продолжить</button></div>
 <main id="stage"></main>
@@ -590,6 +617,8 @@ body.paused #pauseTools{display:flex}
   <div class="hp-row" id="hpFrag"></div>
   <h4>ПЕРЕЙТИ К ЭТАПУ</h4>
   <div id="hpJump"></div>
+  <h4>ФОНОВАЯ МУЗЫКА</h4>
+  <div class="hp-row" style="align-items:center"><button class="hb" id="hpBgm">🎵 Музыка: вкл</button><input type="range" id="hpBgmVol" min="0" max="100" step="1" value="35" aria-label="Громкость фоновой музыки"><span class="hp-note" id="hpBgmVal" style="margin:0">35%</span></div>
   <h4>СБРОС</h4>
   <div class="hp-row"><button class="hb danger" data-hp="fullreset">⟲ Полный сброс игры</button></div>
 </aside>
@@ -726,6 +755,7 @@ const S = {
   missionLeft: D.meta.missionSeconds, missionRun: false, started: false,
   cur: null, hist: [], paused: false, twists: { red: null, blue: null }, challenge: null,
   jury: { red: [null, null, null, null], blue: [null, null, null, null] }, juryApplied: false,
+  dossierOrder: makeDossierOrder(),
   tumblers: [0, 0, 0, 0], safeOpen: false,
 };
 const round = (op) => (S.rounds[op] ||= { red: 0, blue: 0 });
@@ -945,7 +975,7 @@ function rBrief(st) {
 
 
 /* ---------- meme media player ---------- */
-function hideMedia() { const mp = $('#mediaPlayer'); if (!mp) return; const v = $('video', mp); if (v) { try { v.pause(); } catch (e) {} } mp.classList.remove('show'); $('#mpMedia').innerHTML = ''; }
+function hideMedia() { const mp = $('#mediaPlayer'); if (window.BGM) BGM.mediaOff(); if (!mp) return; const v = $('video', mp); if (v) { try { v.pause(); } catch (e) {} } mp.classList.remove('show'); $('#mpMedia').innerHTML = ''; }
 function showMedia(q) {
   const mp = $('#mediaPlayer'); const box = $('#mpMedia');
   mp.classList.toggle('img', q.media.type === 'image');
@@ -954,7 +984,7 @@ function showMedia(q) {
   $('#mpExp').textContent = q.explain || '';
   mp.classList.add('show');
   const v = $('video', box);
-  if (v) { v.play().catch(() => { v.muted = true; v.play().catch(() => {}); }); v.addEventListener('click', () => { v.muted = false; if (v.paused || v.ended) { v.currentTime = 0; } v.play().catch(() => {}); }); }
+  if (v) { if (window.BGM) BGM.mediaOn(); v.addEventListener('play', () => window.BGM && BGM.mediaOn()); v.addEventListener('ended', () => window.BGM && BGM.mediaOff()); v.play().catch(() => { v.muted = true; v.play().catch(() => {}); }); v.addEventListener('click', () => { v.muted = false; if (v.paused || v.ended) { v.currentTime = 0; } v.play().catch(() => {}); }); }
 }
 $('#mpReplay').addEventListener('click', () => { const v = $('#mpMedia video'); if (v) { v.muted = false; v.currentTime = 0; v.play().catch(() => {}); } });
 $('#mediaPlayer').addEventListener('click', (e) => { if (e.target.id === 'mediaPlayer') hideMedia(); });
@@ -1021,13 +1051,32 @@ function paintReveal(st) {
 
 /* ---------- OP 02 ---------- */
 function levelFor(left) { return left > 20 ? 1 : left > 10 ? 2 : 3; }
+const DOS_PH = '<div class="ph" aria-hidden="true"><div class="radar"></div><div class="sweep"></div><span class="ph-lock">🔒</span>' +
+  '<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="phg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3a36"/><stop offset="1" stop-color="#141c1a"/></linearGradient></defs>' +
+  '<circle cx="100" cy="74" r="36" fill="url(#phg)" stroke="rgba(46,229,157,.55)" stroke-width="2"/>' +
+  '<path d="M30 196c4-44 34-66 70-66s66 22 70 66z" fill="url(#phg)" stroke="rgba(46,229,157,.55)" stroke-width="2"/>' +
+  '<path d="M92 132l8 12 8-12" fill="none" stroke="rgba(46,229,157,.45)" stroke-width="2"/>' +
+  '<text x="100" y="88" text-anchor="middle" font-family="monospace" font-weight="700" font-size="44" fill="rgba(46,229,157,.75)">?</text></svg>' +
+  '<div class="ph-t"><b>ЗАСЕКРЕЧЕНО</b><span>ЛИЧНОСТЬ СКРЫТА</span></div></div>';
+/* OP2: scrambled dossier order (derangement vs. the suspect grid), stored in game state */
+function makeDossierOrder() {
+  const n = D.agents.length; let o = [];
+  for (let t = 0; t < 500; t++) {
+    o = Array.from({ length: n }, (_, i) => i);
+    for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; }
+    if (o.every((v, i) => v !== i) && o[0] !== 0) return o;
+  }
+  return o.map((_, i) => (i + 3) % n);
+}
+function validDosOrder(o) { return Array.isArray(o) && o.length === D.agents.length && new Set(o).size === o.length && o.every(v => Number.isInteger(v) && v >= 0 && v < o.length); }
+function dosAgent(st) { const o = S.dossierOrder; return D.agents[validDosOrder(o) ? o[st.i] : st.i]; }
 function rDos(st) {
-  const a = D.agents[st.i];
+  const a = dosAgent(st);
   st.level ||= 1; st.miss ||= [];
   const clues = a.clues.map((c, i) => '<div class="clue" data-l="' + (i + 1) + '"><span class="n">УЛИКА ' + (i + 1) + '</span><span class="t">' + esc(c) + '</span><span class="p">+' + (3 - i) + '</span></div>').join('');
   const grid = D.agents.map((g, i) => '<button class="ag' + (st.miss.includes(i) ? ' miss' : '') + (st.hit === i ? ' hit' : '') + '" data-g="' + i + '"><img src="' + IMG[g.key] + '" alt=""><b>' + g.name + '</b><small>' + g.id + '</small></button>').join('');
   const root = mount('<div class="op2">' +
-    '<div class="portrait a" id="portrait"><img src="' + IMG[a.key] + '" alt=""><div class="scan"></div><div class="beam"></div><div class="tag">ДОСЬЕ ' + (st.i + 1) + ' / ' + D.agents.length + ' · ' + a.id + '</div><div class="stamp">РАССЕКРЕЧЕНО</div></div>' +
+    '<div class="portrait a" id="portrait">' + (st.revealed ? '<img src="' + IMG[a.key] + '" alt="">' : DOS_PH) + '<div class="scan"></div><div class="beam"></div><div class="tag">ДОСЬЕ ' + (st.i + 1) + ' / ' + D.agents.length + ' · ' + (st.revealed ? a.id : 'ЗАСЕКРЕЧЕНО') + '</div><div class="stamp">РАССЕКРЕЧЕНО</div></div>' +
     '<div class="dos-mid"><div class="q-top a"><span class="kicker">ДЕШИФРОВЩИК · КТО ЭТОТ АГЕНТ?</span></div><div class="clues">' + clues + '</div><div id="dosReveal"></div></div>' +
     '<div class="suspects a" style="--i:2"><div class="hdr"><span class="kicker">БАЗА АГЕНТОВ</span><div class="points-now" id="ptsNow">' + ring(30, '', true) + '<div><div class="mut" style="font-family:var(--fm);font-size:11px;letter-spacing:.2em">СЕЙЧАС</div><div class="big" id="ptsVal">+3</div></div></div></div><div class="agrid">' + grid + '</div><div class="mut" style="font-family:var(--fm);font-size:11px;text-align:center">Нажмите на портрет, когда команда назвала имя</div></div>' +
     '</div>');
@@ -1049,7 +1098,7 @@ function paintClues(st, lv) {
   const pv = $('#ptsVal'); if (pv && !st.revealed) pv.textContent = '+' + (4 - lv);
 }
 function clickAgent(st, g, btn) {
-  if (st.revealed) return; const a = D.agents[st.i];
+  if (st.revealed) return; const a = dosAgent(st);
   if (D.agents[g].key === a.key) { st.hit = g; btn.classList.add('hit'); revealAgent(g); }
   else { if (!st.miss.includes(g)) st.miss.push(g); btn.classList.add('miss'); SFX.play('buzzer');
     document.body.classList.remove('shake', 'flash'); void document.body.offsetWidth; document.body.classList.add('shake', 'flash');
@@ -1063,9 +1112,11 @@ function revealAgent(g) {
   paintDosReveal(st); updateBar(); $('#next').classList.remove('attn');
 }
 function paintDosReveal(st) {
-  const a = D.agents[st.i];
+  const a = dosAgent(st);
   paintClues(st, 3); $$('.clue').forEach(c => { c.classList.remove('locked', 'cur', 'past'); c.classList.add('open'); });
   const p = $('#portrait'); p.classList.remove('l2', 'l3'); p.classList.add('open');
+  const phEl = $('.ph', p); if (phEl) { const im = document.createElement('img'); im.src = IMG[a.key]; im.alt = ''; p.insertBefore(im, p.firstChild); phEl.remove(); }
+  const tagEl = $('.tag', p); if (tagEl) tagEl.textContent = 'ДОСЬЕ ' + (st.i + 1) + ' / ' + D.agents.length + ' · ' + a.id;
   const gi = D.agents.findIndex(x => x.key === a.key); const gb = $('.ag[data-g="' + gi + '"]'); if (gb) gb.classList.add('hit');
   const pts = st.points || 1;
   $('#ptsVal').textContent = '+' + pts;
@@ -1109,9 +1160,9 @@ function rRec(st) {
   const b = D.briefs[st.team === 'red' ? 0 : 1];
   const root = mount('<div class="rec ' + st.team + ' a"><div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div><div class="cross"></div>' +
     '<div class="top"><span class="dot"></span>REC</div><div class="tc" id="recTc">TC 00:00:00:00</div>' +
-    '<div class="center"><div class="who">' + b.label + ' в эфире</div><div class="br">«' + b.name + '»</div><div class="tw">ПРАВКА: ' + esc(S.twists[st.team] || '—') + '</div>' + ring(20, 'big', true) + '</div>' +
-    '<div class="bottom">ПРЯМОЙ ЭФИР · 20 СЕКУНД · ОДИН ДУБЛЬ</div></div>', 'zoom');
-  startTimer(20, $('.tring', root), null, 'rec');
+    '<div class="center"><div class="who">' + b.label + ' в эфире</div><div class="br">«' + b.name + '»</div><div class="tw">ПРАВКА: ' + esc(S.twists[st.team] || '—') + '</div>' + ring(90, 'big') + '</div>' +
+    '<div class="bottom">ПРЯМОЙ ЭФИР · 90 СЕКУНД · ОДИН ДУБЛЬ</div></div>', 'zoom');
+  startTimer(90, $('.tring', root), null, 'rec');
   const t0 = performance.now(); const tc = $('#recTc');
   const upd = () => { if (!tc.isConnected) return; const e = (performance.now() - t0) / 1000; tc.textContent = 'TC 00:00:' + String(Math.floor(e)).padStart(2, '0') + ':' + String(Math.floor((e % 1) * 25)).padStart(2, '0'); requestAnimationFrame(upd); }; upd();
   SFX.play('click');
@@ -1342,6 +1393,7 @@ function applySnap(sn) {
   for (const k of Object.keys(S)) delete S[k]; Object.assign(S, clone(sn.S));
   sn.steps.forEach((st, i) => { if (!STEPS[i]) return; for (const k of Object.keys(STEPS[i])) delete STEPS[i][k]; Object.assign(STEPS[i], clone(st)); });
   if (S.cur === null || S.cur >= STEPS.length) S.cur = 0;
+  if (!validDosOrder(S.dossierOrder)) S.dossierOrder = D.agents.map((_, i) => i); // old saves: keep the original order
 }
 function undo() {
   if (!UNDO.length) { toast('Откатывать нечего'); SFX.play('buzzer'); return; }
@@ -1356,7 +1408,7 @@ function addTime(sec) {
 function resetTimer() {
   if (!T) { toast('На этом этапе нет таймера'); return; }
   const st = STEPS[S.cur];
-  const base = { q: st.k === 'q' ? qSecs(D.signals[st.i]) : 30, dos: 30, prep: 600, rec: 20, sus: 240, term: 120, chal: 180, final: 180 }[st.k] || T.total;
+  const base = { q: st.k === 'q' ? qSecs(D.signals[st.i]) : 30, dos: 30, prep: 600, rec: 90, sus: 240, term: 120, chal: 180, final: 180 }[st.k] || T.total;
   T.total = base; T.left = base; T.ended = false; T.lastSec = Math.ceil(base); $('#next').classList.remove('attn'); $('#banner').classList.remove('show'); paintTimer(); SFX.play('click'); toast('↻ Таймер сброшен');
 }
 /* ---- host panel ---- */
@@ -1491,6 +1543,82 @@ window.addEventListener('resize', resize);
 resize(); paintHud(); paintClock();
 requestAnimationFrame(loop); requestAnimationFrame(tickLoop);
 go(0);
+
+/* ======================= BGM: adaptive spy soundtrack ======================= */
+const BGM = (() => {
+  const SRC = { hq: 'media/audio/hq-spy.mp3', timer: 'media/audio/timer-suspense.mp3', heist: 'media/audio/heist-prep.mp3', finale: 'media/audio/finale-victory.mp3' };
+  const KEY_ON = 'smm-ny-quiz-bgm-enabled', KEY_VOL = 'smm-ny-quiz-bgm-volume';
+  let enabled = true, vol = 0.35;
+  try { const e = localStorage.getItem(KEY_ON); if (e !== null) enabled = e === '1'; const v = parseFloat(localStorage.getItem(KEY_VOL)); if (!isNaN(v)) vol = Math.max(0, Math.min(1, v)); } catch (e) {}
+  const A = {};
+  for (const k of Object.keys(SRC)) { const a = new Audio(SRC[k]); a.loop = true; a.preload = 'auto'; a.volume = 0; A[k] = a; }
+  let unlocked = false, cur = null, mediaHold = false, level = {}; // level[k] = 0..1 fade factor
+  for (const k in A) level[k] = 0;
+  const fades = {};
+  function apply() { for (const k in A) { const t = enabled && unlocked ? level[k] * vol : 0; try { A[k].volume = Math.max(0, Math.min(1, t)); } catch (e) {} } }
+  function fade(k, to, ms, done) {
+    clearInterval(fades[k]); const from = level[k], t0 = performance.now();
+    if (ms <= 0) { level[k] = to; apply(); done && done(); return; }
+    fades[k] = setInterval(() => {
+      const p = Math.min(1, (performance.now() - t0) / ms); level[k] = from + (to - from) * p; apply();
+      if (p >= 1) { clearInterval(fades[k]); delete fades[k]; done && done(); }
+    }, 30);
+  }
+  function wanted() {
+    const st = STEPS[S.cur]; if (!st) return 'hq';
+    const k = st.k;
+    if (k === 'final' || k === 'victory') return 'finale';
+    if (['briefs', 'slot', 'prep', 'rec', 'jury'].includes(k)) return 'heist';
+    if (k === 'q' || k === 'dos' || ['sus', 'term', 'chal'].includes(k)) return 'timer';
+    return 'hq';
+  }
+  function blocked() {
+    if (!enabled || !unlocked) return true;
+    if (mediaHold) return true;
+    if (S.paused && !window.__HOST_OPEN) return true;
+    return false;
+  }
+  function playSafe(a) { const pr = a.play(); if (pr && pr.catch) pr.catch(() => {}); }
+  function sync(ms = 600) {
+    const w = wanted();
+    if (cur !== w) {
+      const prev = cur; cur = w;
+      if (prev && prev !== w) fade(prev, 0, ms, () => { if (cur !== prev && level[prev] === 0) A[prev].pause(); });
+    }
+    for (const k in A) if (k !== cur && k !== undefined && level[k] > 0 && !fades[k]) fade(k, 0, ms, () => A[k].pause());
+    if (blocked()) { if (level[cur] > 0 || !A[cur].paused) fade(cur, 0, mediaHold ? 250 : 350, () => { if (blocked()) A[cur].pause(); }); }
+    else { if (A[cur].paused) playSafe(A[cur]); if (level[cur] < 1) fade(cur, 1, ms); }
+    paint();
+  }
+  function unlock() { if (unlocked) return; unlocked = true; sync(900); }
+  function save() { try { localStorage.setItem(KEY_ON, enabled ? '1' : '0'); localStorage.setItem(KEY_VOL, String(vol)); } catch (e) {} }
+  function paint() {
+    const pct = Math.round(vol * 100);
+    const btn = $('#bgmBtn'); if (btn) { btn.textContent = enabled ? (vol === 0 ? '🔈' : '🎵') : '🎵'; btn.parentElement.classList.toggle('off', !enabled); btn.title = enabled ? 'Фоновая музыка: вкл (нажмите, чтобы выключить)' : 'Фоновая музыка: выкл (нажмите, чтобы включить)'; btn.style.textDecoration = enabled ? '' : 'line-through'; }
+    const sl = $('#bgmVol'); if (sl) { sl.value = pct; sl.style.setProperty('--p', pct + '%'); }
+    const hb = $('#hpBgm'); if (hb) { hb.textContent = enabled ? '🎵 Музыка: вкл' : '🔇 Музыка: выкл'; hb.classList.toggle('on', enabled); }
+    const hs = $('#hpBgmVol'); if (hs) hs.value = pct;
+    const hv = $('#hpBgmVal'); if (hv) hv.textContent = pct + '%';
+  }
+  function setEnabled(v) { enabled = !!v; save(); unlocked = true; sync(400); }
+  function setVolume(v) { vol = Math.max(0, Math.min(1, v)); if (vol > 0 && !enabled) enabled = true; save(); apply(); paint(); }
+  ['pointerdown', 'keydown', 'touchstart'].forEach(ev => document.addEventListener(ev, unlock, { capture: true }));
+  $('#bgmBtn').addEventListener('click', (e) => { e.stopPropagation(); setEnabled(!enabled); });
+  $('#bgmVol').addEventListener('input', (e) => { unlocked = true; setVolume(+e.target.value / 100); if (A[cur] && A[cur].paused && !blocked()) sync(200); });
+  $('#hpBgm').addEventListener('click', () => setEnabled(!enabled));
+  $('#hpBgmVol').addEventListener('input', (e) => { unlocked = true; setVolume(+e.target.value / 100); if (A[cur] && A[cur].paused && !blocked()) sync(200); });
+  // stage / pause watch: cheap signature poll keeps hooks out of every navigation path
+  let sig = '';
+  setInterval(() => { const s2 = S.cur + '|' + (S.paused ? 1 : 0) + '|' + (window.__HOST_OPEN ? 1 : 0); if (s2 !== sig) { sig = s2; sync(); } }, 120);
+  paint();
+  return {
+    mediaOn() { mediaHold = true; sync(); },
+    mediaOff() { if (!mediaHold) return; mediaHold = false; sync(700); },
+    sync, setEnabled, setVolume,
+    state() { const o = { enabled, vol, unlocked, cur, mediaHold, paused: !!S.paused, host: !!window.__HOST_OPEN, tracks: {} }; for (const k in A) o.tracks[k] = { paused: A[k].paused, volume: +A[k].volume.toFixed(3), t: +A[k].currentTime.toFixed(2), loop: A[k].loop, src: A[k].currentSrc || A[k].src, ready: A[k].readyState, err: A[k].error ? A[k].error.code : null }; return o; }
+  };
+})();
+window.BGM = BGM;
 window.__GAME = { S, STEPS, get T() { return T; }, next, go };
 })();
 </script>
