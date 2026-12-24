@@ -705,6 +705,14 @@ body.paused #pauseTools{display:flex}
 /* Meme player: media always fills the player stage (even tiny 176x132 clips like Q17) */
 #mediaPlayer .mp-media{position:relative;width:100%;height:100%;min-height:0;align-self:stretch;justify-self:stretch}
 #mediaPlayer .mp-media video,#mediaPlayer .mp-media img{width:100%!important;height:100%!important;max-width:100%;max-height:100%;object-fit:contain;display:block}
+/* safe celebration: badge above the finale quote, no overlap */
+#ny-party .np-quote{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+#ny-party .np-quote .np-qb{align-self:flex-start;display:inline-block;position:static}
+#ny-party .np-quote .np-qt{display:block}
+/* top scoreboard: compact team pills, room after «СММ СФЕРА · 2027» */
+#hud .hud-c .team{gap:6px;padding:4px 8px}
+#hud .hud-c .team .streak:empty{display:none}
+#hud .hud-c .team .sc{min-width:26px}
 </style></head>
 <body>
 <div id="fit">
@@ -1791,25 +1799,17 @@ window.__GAME = { S, STEPS, get T() { return T; }, next, go };
 
   // ---- quips ----
   const GOAT_QUIPS = {
-    welcome: ['Я Агент Коза 2027. Пришёл проверить, кто тут настоящий 007, а кто просто за оливье зашёл.', 'Коллеги, миссия «Новый год» началась. Кто уснёт до полуночи — остаётся без подарка.'],
-    op1_trends: ['Разведка доложила: сейчас выясним, кто реально жил в 2026-м, а кто просто листал ленту.', 'Включаем интуицию спецагента. Угадывать наугад не запрещено, но я всё замечу.'],
-    op1_memes: ['Мемная тревога! Кто не узнает этот шедевр — официально моет посуду после корпоратива.', 'Внимание, перехват мемов. Держите бокалы крепче, сейчас будет смешно.'],
-    op1_classic: ['Золотой фонд интернета. Ошибиться здесь — почти государственная измена.', 'Легенды в эфире! Проверим, у кого память острее, чем у моего босса из МИ-6.'],
-    timer_start: ['Время пошло! Напоминаю: медленные агенты моют посуду после корпоратива.', 'Тик-так! Джеймс Бонд уже бы разминировал бомбу, а вы всё ещё думаете.'],
-    boost_5050: ['Половина ловушек обезврежена. Теперь промахнуться будет прямо-таки искусством.', 'Убрал два лишних варианта. Не благодарите — это просто новогоднее чудо от спецагента.'],
-    boost_x2: ['Режим «ва-банк». Джеймс Бонд одобряет, ваша печень — пока думает.', 'Ставка удвоена! Либо триумф века, либо очень красивое поражение под ёлкой.'],
-    meme_reveal: ['Улика на экране! Звук на максимум, шампанское не проливать.', 'А вот и оригинал. Спорим, половина зала сейчас цитирует это наизусть?'],
-    score_up: ['Точно в цель! Разведка сегодня явно не зря пришла на корпоратив.', 'Красиво сработано! Наливайте себе вне очереди, агенты.', 'Ого, вот это рывок! Конкуренты уже нервно чистят мандарины.'],
-    op2_dossier: ['Личные дела открыты. Спойлер: я знаю про ваших коллег больше, чем Дед Мороз.', 'Официально все милые ребята. Неофициально — досье сейчас всё расскажет.'],
-    op2_reveal: ['Агент рассекречен! Маскировка была хорошей, но корпоративный дух выдал.', 'Личность установлена. Выходите из тени — и берите заслуженный тост!'],
-    op3_roulette: ['Рулетка судьбы! Крутим без жалости — пусть новогодний хаос решает.', 'Ох, сейчас выпадет такой поворот, что даже сценаристы бондианы позавидуют.'],
-    op3_live: ['90 секунд в эфире! Импровизируйте так, будто спасаете Новый год — и оливье.', 'Камера, мотор! Главное — уверенный вид, даже если вы вообще не знаете, что несёте.'],
-    op4_intro: ['Среди вас затесался крот. Кто-то слишком невинно жуёт мандарин — я за ним слежу.', 'Агент под прикрытием уже за столом. Кто слишком тихо пьёт шампанское? Подозрительно!'],
-    op4_reveal: ['Крот пойман! Прикрытие снято, сдавайте мандарины и явки.', 'Вот это поворот! На новогоднем корпоративе тайн нет, есть только улики.'],
-    safe_intro: ['Финальный сейф! Четыре цифры отделяют вас от чуда — подсказка: это не «1234».', 'Сейф ждёт код. Соберитесь, агенты, до боя курантов времени всё меньше!'],
-    safe_wrong: ['Мимо! Сигнализация чуть не разбудила Деда Мороза — пробуйте ещё.', 'Неверный код. Спокойно, у спецагентов всегда есть план Б.'],
-    safe_unlocked: ['Код 2027 принят! Сейф вскрыт, миссия выполнена, шампанское открывать немедленно! С Новым годом, СММ Сфера!'],
-    random: ['Взболтать, но не смешивать. Особенно новогоднее игристое.', 'Мои тёмные очки видят всё — даже кто подглядывает в чужие ответы.', 'Официально объявляю: 2027 — мой год. Привыкайте к рогатому руководству.', 'Миссия минимум на сегодня: дожить до боя курантов и не потерять мандарины.', 'Если кто-то предложит обсудить рабочие задачи прямо сейчас — конфискую бокал.']
+    welcome: ['Агент Коза 2027. Проверим, кто тут 007, а кто за оливье пришёл.', 'Миссия «Новый год» началась. Кто уснёт до курантов — без подарка.'],
+    op1_trends: ['Проверим, кто реально жил в 2026-м, а кто спал в ленте.', 'Включаем интуицию спецагента. Угадывать наугад можно, но я всё вижу.'],
+    op1_memes: ['Кто не узнает этот мем — моет посуду после корпоратива.', 'Мемная тревога! Держите бокалы крепче, сейчас будет весело.'],
+    op1_classic: ['Золотой фонд. Ошибиться здесь — почти государственная измена.', 'Легенды в эфире! Проверим память острее, чем в МИ-6.'],
+    op2_dossier: ['Личные дела открыты. Я знаю про коллег больше Деда Мороза.', 'Все милые ребята — пока мы не открыли их досье.'],
+    op3_roulette: ['Рулетка судьбы! Крутим без жалости — пусть решает новогодний хаос.', 'Сейчас выпадет поворот, которому позавидует сам Джеймс Бонд.'],
+    op4_intro: ['Среди вас крот. Кто слишком невинно жуёт мандарин?', 'Агент под прикрытием уже за столом. Кто подозрительно тихо пьёт?'],
+    safe_intro: ['Финальный сейф! Четыре цифры до чуда — спойлер: не 1234.', 'Сейф ждёт код. Соберитесь, агенты, куранты уже близко!'],
+    safe_wrong: ['Мимо! Сигнализация чуть не разбудила Деда Мороза.', 'Неверный код. Спокойно, у спецагентов есть план Б.'],
+    safe_unlocked: ['Код 2027 принят! Сейф вскрыт, шампанское открывать немедленно!'],
+    random: ['Взболтать, но не смешивать. Особенно новогоднее игристое.', 'Мои очки видят всё — даже кто подглядывает в ответы.', 'Официально: 2027 — мой год. Привыкайте к рогатому боссу.', 'Миссия минимум: дожить до курантов и не потерять мандарины.', 'Кто предложит обсудить работу прямо сейчас — конфискую бокал.', 'Режим «ва-банк» — Бонд одобряет, ваша печень пока думает.']
   };
   window.GOAT_QUIPS = GOAT_QUIPS;
   const toast = document.createElement('div'); toast.id = 'goat-toast'; toast.setAttribute('role', 'status');
@@ -1844,7 +1844,7 @@ window.__GAME = { S, STEPS, get T() { return T; }, next, go };
     $('.gt-text', toast).textContent = line; lastLine = line;
     if (suppressed()) { pending = { line }; toast.classList.add('supp'); return; }
     toast.classList.remove('supp'); visible = true; toast.classList.remove('show'); void toast.offsetWidth; toast.classList.add('show');
-    clearTimeout(hideT); hideT = setTimeout(hideGoat, 5500);
+    clearTimeout(hideT); hideT = setTimeout(hideGoat, 9500);
   }
   function goatSay(cat, opts = {}) {
     const now = performance.now();
@@ -1862,7 +1862,6 @@ window.__GAME = { S, STEPS, get T() { return T; }, next, go };
   new MutationObserver(syncSupp).observe(fit, { attributes: true, subtree: true, attributeFilter: ['class'] });
 
   // ---- event hooks ----
-  const seenBlocks = {};
   const _renderStep = renderStep;
   renderStep = function (st, back) {
     const r = _renderStep(st, back);
@@ -1876,34 +1875,10 @@ window.__GAME = { S, STEPS, get T() { return T; }, next, go };
   function stepQuip(st) {
     if (STEPS[S.cur] !== st) return;
     if (st.k === 'start') return goatSay('welcome', { force: true });
-    if (st.k === 'brief') { if (st.op === 1) return goatSay('op1_trends', { force: true }); if (st.op === 2) return goatSay('op2_dossier', { force: true }); if (st.op === 4) return goatSay('op4_intro', { force: true }); return; }
-    if (st.k === 'q') { const b = D.signals[st.i].block; if (!seenBlocks[b]) { seenBlocks[b] = true; if (b !== 1) return goatSay(b === 2 ? 'op1_memes' : 'op1_classic', { force: true }); } return; }
-    if (st.k === 'slot') return goatSay('op3_roulette', { force: true });
-    if (st.k === 'rec' && st.team === 'red') return goatSay('op3_live', { force: true });
+    if (st.k === 'brief') { if (st.op === 1) return goatSay('op1_trends', { force: true }); if (st.op === 2) return goatSay('op2_dossier', { force: true }); if (st.op === 3) return goatSay('op3_roulette', { force: true }); if (st.op === 4) return goatSay('op4_intro', { force: true }); return; }
     if (st.k === 'final' && !S.safeOpen) return goatSay('safe_intro', { force: true });
   }
   setTimeout(() => { if (STEPS[S.cur] && STEPS[S.cur].k === 'start') goatSay('welcome', { force: true }); }, 1400);
-
-  const _startTimer = startTimer;
-  startTimer = function (total, el, onEnd, kind) { const r = _startTimer(total, el, onEnd, kind); if (kind === 'q' || kind === 'dos') setTimeout(() => goatSay('timer_start'), 1600); return r; };
-
-  const _togglePower = togglePower;
-  togglePower = function (team, p) { const was = S.armed[team][p]; const r = _togglePower(team, p); if (!was && S.armed[team][p]) goatSay(p === 'half' ? 'boost_5050' : 'boost_x2', { force: true }); return r; };
-
-  const _addScore = addScore;
-  addScore = function (team, pts, op) { const r = _addScore(team, pts, op); if (pts > 0) setTimeout(() => goatSay('score_up'), 300); return r; };
-
-  const _paintReveal = paintReveal;
-  paintReveal = function (st) { const r = _paintReveal(st); const q = D.signals[st.i]; if (q.media) setTimeout(() => goatSay('meme_reveal', { force: true }), 400); return r; };
-
-  const _revealAgent = revealAgent;
-  revealAgent = function (g) { const st = STEPS[S.cur]; const was = st && st.revealed; const r = _revealAgent(g); if (!was && st && st.revealed) setTimeout(() => goatSay('op2_reveal', { force: true }), 500); return r; };
-
-  let moleSaid = false;
-  const _advanceClue = advanceClue;
-  advanceClue = function (st) { const r = _advanceClue(st); if (st.clue === 3 && !moleSaid) { moleSaid = true; setTimeout(() => goatSay('op4_reveal', { force: true }), 900); } return r; };
-  const _accuse = accuse;
-  accuse = function (st, i, b) { const r = _accuse(st, i, b); if (st.accusedMole && !moleSaid) { moleSaid = true; setTimeout(() => goatSay('op4_reveal', { force: true }), 900); } return r; };
 
   // safe: wrong code feedback
   document.addEventListener('click', (e) => {
@@ -1924,7 +1899,7 @@ window.__GAME = { S, STEPS, get T() { return T; }, next, go };
       '<div class="np-grid"><div class="np-hero"><img src="media/goat-festive.jpg" alt="Агент Коза 2027"><div class="np-tag">АГЕНТ КОЗА · 2027</div></div>' +
       '<div class="np-main"><div class="np-kick">СЕЙФ 2027 · КОД 2-0-2-7 ПРИНЯТ</div>' +
       '<h1 class="np-title">С НОВЫМ 2027 ГОДОМ,<br>СММ СФЕРА!</h1>' +
-      '<div class="np-quote"><b>АГЕНТ КОЗА</b><span>«' + GOAT_QUIPS.safe_unlocked[0] + '»</span></div>' +
+      '<div class="np-quote"><b class="np-qb">АГЕНТ КОЗА</b><span class="np-qt">«' + GOAT_QUIPS.safe_unlocked[0] + '»</span></div>' +
       '<div class="np-call">СЕЙФ РАЗБЛОКИРОВАН — ОТКРЫВАЙТЕ РЕАЛЬНЫЙ ЯЩИК С ПОДАРКАМИ!</div>' +
       '<div class="np-scores"><div class="np-team red' + (win === 'КРАСНЫЕ' ? ' win' : '') + '"><span class="nm">' + (win === 'КРАСНЫЕ' ? '🏆 ' : '') + 'КРАСНЫЕ</span><span class="sc">' + r + '</span></div>' +
       '<div class="np-win">' + (win ? '🏆 ВЕДУТ<br>' + win : '🤝 НИЧЬЯ') + '</div>' +
