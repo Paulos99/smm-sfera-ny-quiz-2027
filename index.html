@@ -960,6 +960,7 @@ $('#mpReplay').addEventListener('click', () => { const v = $('#mpMedia video'); 
 $('#mediaPlayer').addEventListener('click', (e) => { if (e.target.id === 'mediaPlayer') hideMedia(); });
 
 /* ---------- OP 01 ---------- */
+function qSecs(q) { return q && q.block === 3 ? 60 : 30; }
 function rQ(st) {
   const q = D.signals[st.i]; st.bets ||= { red: null, blue: null };
   const prog = D.signals.map((s, i) => '<i class="' + (i === st.i ? 'cur' : i < st.i ? 'ok' : '') + (i > 0 && s.block !== D.signals[i - 1].block ? ' bs' : '') + '"></i>').join('');
@@ -972,7 +973,7 @@ function rQ(st) {
     (open ? '<div class="open-ans a" style="--i:2"><div class="oa-ico">🎙</div><div class="oa-t">ОТКРЫТЫЙ ОТВЕТ</div><div class="oa-s">Без вариантов — команды называют точную фразу или название мема вслух.<br>Ведущий начисляет баллы кнопками <b>+1 / +2 / +3</b> в шапке.</div></div>' : '<div class="opts">' + opts + '</div>') +
     (open ? '' : '<div class="bets a" style="--i:6" id="betsBox">' + bet('red', 'СТАВКА КРАСНЫХ') + bet('blue', 'СТАВКА СИНИХ') + '</div>') +
     '<div id="explBox"></div></div>' +
-    '<div class="panel side a" style="--i:2">' + ring(30, '', true) + '<div style="display:grid;gap:12px;width:100%;align-content:start"><div class="phase" id="phase">ПЕРЕХВАТ СИГНАЛА</div><div id="sideBox"></div></div></div>' +
+    '<div class="panel side a" style="--i:2">' + ring(qSecs(q), '', true) + '<div style="display:grid;gap:12px;width:100%;align-content:start"><div class="phase" id="phase">ПЕРЕХВАТ СИГНАЛА</div><div id="sideBox"></div></div></div>' +
     '<div class="lockin" id="lockin"></div></div>');
   for (const t of ['red', 'blue']) { const xb = $('[data-x2="' + t + '"]', root); if (xb) xb.textContent = S.armed[t].x2 ? '×2 АКТИВНО' : ''; }
   $$('.bet button', root).forEach(b => b.addEventListener('click', () => {
@@ -982,7 +983,7 @@ function rQ(st) {
   }));
   $$('.opt', root).forEach(b => b.addEventListener('click', () => SFX.play('click')));
   if (st.revealed) { paintReveal(st); }
-  else { st.locking = false; startTimer(30, $('.tring', root), null, 'q'); }
+  else { st.locking = false; startTimer(qSecs(q), $('.tring', root), null, 'q'); }
   updateBar();
 }
 function revealQuestion(st) {
@@ -1355,7 +1356,7 @@ function addTime(sec) {
 function resetTimer() {
   if (!T) { toast('На этом этапе нет таймера'); return; }
   const st = STEPS[S.cur];
-  const base = { q: 30, dos: 30, prep: 600, rec: 20, sus: 240, term: 120, chal: 180, final: 180 }[st.k] || T.total;
+  const base = { q: st.k === 'q' ? qSecs(D.signals[st.i]) : 30, dos: 30, prep: 600, rec: 20, sus: 240, term: 120, chal: 180, final: 180 }[st.k] || T.total;
   T.total = base; T.left = base; T.ended = false; T.lastSec = Math.ceil(base); $('#next').classList.remove('attn'); $('#banner').classList.remove('show'); paintTimer(); SFX.play('click'); toast('↻ Таймер сброшен');
 }
 /* ---- host panel ---- */
